@@ -1,0 +1,36 @@
+// Mobile menu toggle
+document.querySelector('.mobile-menu').addEventListener('click', function() {
+    const nav = document.querySelector('header nav');
+    nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+});
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu after clicking a link
+            if(window.innerWidth <= 768) {
+                document.querySelector('header nav').style.display = 'none';
+            }
+        }
+    });
+});
+
+// Form submission
+document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = this.querySelector('input').value;
+    alert(`Thank you for subscribing with ${email}! You'll receive our updates soon.`);
+    this.reset();
+});
